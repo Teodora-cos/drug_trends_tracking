@@ -1,0 +1,25 @@
+{
+  "_comment": "PLACEHOLDER lexicon so the pipeline runs end to end. Replace with the group's final list. Format: class -> list of terms. Matching ignores case, allows a plural -s/-es, and a space matches any whitespace. Avoid terms that are also everyday words ('sub', 'dope', 'speed', 'bars', 'blues', 'k'), or decide deliberately to include them and mention it in the report.",
+  "opioids": [
+    "opioid", "opiate", "heroin", "fentanyl", "fent", "oxycodone", "oxy", "oxycontin",
+    "percocet", "perc", "hydrocodone", "vicodin", "morphine", "codeine", "dilaudid",
+    "hydromorphone", "suboxone", "buprenorphine", "methadone", "tramadol", "roxy", "roxies", "m30"
+  ],
+  "stimulants": [
+    "stimulant", "stim", "cocaine", "coke", "crack", "meth", "methamphetamine", "crystal meth",
+    "amphetamine", "adderall", "adderal", "addy", "vyvanse", "ritalin", "methylphenidate", "dexedrine"
+  ],
+  "benzos": [
+    "benzodiazepine", "benzo", "xanax", "xanny", "alprazolam", "valium", "diazepam", "klonopin",
+    "clonazepam", "ativan", "lorazepam", "etizolam", "bromazolam", "clonazolam", "flualprazolam"
+  ],
+  "lsd": [
+    "lsd", "acid", "lucy", "blotter", "1p-lsd", "1cp-lsd", "1v-lsd", "1d-lsd", "al-lad"
+  ],
+  "ketamine": [
+    "ketamine", "ket", "k-hole", "khole", "special k", "esketamine", "spravato", "2-fdck"
+  ],
+  "kratom": [
+    "kratom", "mitragynine", "7-oh", "7-hydroxymitragynine", "maeng da"
+  ]
+}
