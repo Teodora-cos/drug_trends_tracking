@@ -3,23 +3,41 @@
   "opioids": [
     "opioid", "opiate", "heroin", "fentanyl", "fent", "oxycodone", "oxy", "oxycontin",
     "percocet", "perc", "hydrocodone", "vicodin", "morphine", "codeine", "dilaudid",
-    "hydromorphone", "suboxone", "buprenorphine", "methadone", "tramadol", "roxy", "roxies", "m30"
+    "hydromorphone", "suboxone", "buprenorphine", "methadone", "tramadol", "roxy", "roxies", "m30",
+    "smack", "junk", "black tar", "china white", "dope sick", "dopesick", "fetty", "fenty", 
+    "carfentanil", "carfent", "nitazene", "nitazenes", "isotonitazene", "metonitazene", 
+    "protonitazene", "u-47700", "oxycodone", "roxicodone", "oxys", "perks", "norco", "vikes", 
+    "oxymorphone", "opana", "tapentadol", "nucynta", "hydromorphone", "dillies", "dilly", "opium",
+    "laudanum", "paregoric", "bupe", "subs", "subutex", "sublocade", "dolophine", 
+    "lean", "purple drank", "sizzurp", "tussionex", "pressed pills", "percs", "oc", "oxy", "k9",
+    "tar"
   ],
   "stimulants": [
     "stimulant", "stim", "cocaine", "coke", "crack", "meth", "methamphetamine", "crystal meth",
-    "amphetamine", "adderall", "adderal", "addy", "vyvanse", "ritalin", "methylphenidate", "dexedrine"
+    "amphetamine", "adderall", "adderal", "addy", "vyvanse", "ritalin", "methylphenidate", "dexedrine",
+    "blow", "yayo", "snow", "flake", "freebase", "crank", "shabu", "yaba", "tina", "pointy", "ice",
+    "bennies", "dexies", "addys", "addies", "adderal", "study drugs", "focalin", "concerta", "evekeo",
+    "lisdexamfetamine", "dextroamphetamine", "dexedrine"
   ],
   "benzos": [
     "benzodiazepine", "benzo", "xanax", "xanny", "alprazolam", "valium", "diazepam", "klonopin",
-    "clonazepam", "ativan", "lorazepam", "etizolam", "bromazolam", "clonazolam", "flualprazolam"
+    "clonazepam", "ativan", "lorazepam", "etizolam", "bromazolam", "clonazolam", "flualprazolam",
+    "bars", "xan", "xans", "xannies", "zanny", "zannies", "z-bars", "zbars", "downers", "benzodiazepines",
+    "benzos", "bzd", "librium", "chlordiazepoxide", "temazepam", "restoril", "halcion", "triazolam",
+    "oxazepam", "tranxene", "rivotril", "phenazepam", "diclazepam", "deschloroetizolam", "pyrazolam",
+    "nitrazolam", "flubromazepam", "meclonazepam", "clonazolam", "roofies", "rohypnol", "flunitrazepam", "xanax"
   ],
   "lsd": [
-    "lsd", "acid", "lucy", "blotter", "1p-lsd", "1cp-lsd", "1v-lsd", "1d-lsd", "al-lad"
+    "lsd", "acid", "lucy", "blotter", "1p-lsd", "1cp-lsd", "1v-lsd", "1d-lsd", "al-lad",
+    "tabs", "tab", "blotter paper", "paper", "microdots", "window pane", "windowpane", "cid",
+    "lucy in the sky", "white lightning", "yellow sunshine", "purple haze", "lysergic acid diethylamide"
   ],
   "ketamine": [
-    "ketamine", "ket", "k-hole", "khole", "special k", "esketamine", "spravato", "2-fdck"
+    "ketamine", "ket", "k-hole", "khole", "special k", "esketamine", "spravato", "2-fdck", "horse tranquilizer",
+    "kitty", "ketty", " k ", "K "
   ],
   "kratom": [
-    "kratom", "mitragynine", "7-oh", "7-hydroxymitragynine", "maeng da"
+    "kratom", "mitragynine", "7-oh", "7-hydroxymitragynine", "maeng da", "mitragyna", "mitragyna speciosa",
+    "speciosa", "ketum", "kakuam", "krathom", "kratum", "kraton", "mitragynin", "borneo"
   ]
 }
