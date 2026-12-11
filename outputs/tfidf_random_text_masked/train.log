@@ -1,0 +1,19 @@
+16:44:59  train  265626 posts | benzos: 50000, ketamine: 31435, kratom: 42211, lsd: 50000, opioids: 50000, stimulants: 41980
+16:44:59  val     51820 posts | benzos: 8962, ketamine: 3940, kratom: 5266, lsd: 19242, opioids: 9192, stimulants: 5218
+16:44:59  test    53528 posts | benzos: 9866, ketamine: 3862, kratom: 5355, lsd: 19754, opioids: 9041, stimulants: 5650
+16:45:39  TF-IDF: 300000 terms, fitted in 41s
+16:46:55  C = 0.1    | val macro-F1 0.6595 | accuracy 0.7132 | fit 75s
+16:48:51  C = 0.3    | val macro-F1 0.6877 | accuracy 0.7357 | fit 116s
+16:51:31  C = 1      | val macro-F1 0.7028 | accuracy 0.7473 | fit 160s
+16:54:41  C = 3      | val macro-F1 0.7004 | accuracy 0.7450 | fit 190s
+16:57:30  C = 10     | val macro-F1 0.6934 | accuracy 0.7377 | fit 169s
+17:04:34  C = 30     | val macro-F1 0.6758 | accuracy 0.7217 | fit 424s
+17:04:34  Best C = 1 (val macro-F1 0.7028)
+17:04:34  Test macro-F1 0.7068 (accuracy 0.7517, n = 53528)
+17:04:34    2021: macro-F1 0.6744 (n = 11819)
+17:04:34    2022: macro-F1 0.6724 (n = 11464)
+17:04:34    2023: macro-F1 0.7097 (n = 10440)
+17:04:34    2024: macro-F1 0.7256 (n = 8487)
+17:04:34    2025: macro-F1 0.7285 (n = 6945)
+17:04:34    2026: macro-F1 0.7539 (n = 4373)
+17:04:34  Done in 1176s. Outputs in C:\Users\cezar\Desktop\Uni\DLP\drug_trends_tracking\outputs\tfidf_random_text_masked

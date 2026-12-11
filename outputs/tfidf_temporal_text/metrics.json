@@ -1,0 +1,984 @@
+{
+  "status": "completed",
+  "model": "tfidf_logreg",
+  "config": {
+    "split": "temporal",
+    "text_col": "text",
+    "frac": 1.0,
+    "val_frac": 1.0,
+    "c_grid": "0.1,0.3,1,3,10,30",
+    "ngram_max": 2,
+    "min_df": 5,
+    "max_features": 300000,
+    "max_iter": 2000,
+    "top_k": 20,
+    "seed": 42,
+    "data_dir": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\data\\processed",
+    "out_dir": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\outputs",
+    "run_name": "tfidf_temporal_text",
+    "lexicon": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\scripts\\lexicon.json",
+    "c_values": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0
+    ],
+    "classes": [
+      "benzos",
+      "ketamine",
+      "kratom",
+      "lsd",
+      "opioids",
+      "stimulants"
+    ],
+    "n_terms": 226848,
+    "class_weight": "balanced",
+    "n_train": 174171,
+    "n_val": 19944,
+    "n_test": 300457
+  },
+  "tuning": [
+    {
+      "C": 0.1,
+      "val_macro_f1": 0.8207567257232319,
+      "val_accuracy": 0.8398515844364219,
+      "fit_seconds": 27.4,
+      "converged": true
+    },
+    {
+      "C": 0.3,
+      "val_macro_f1": 0.830990282125211,
+      "val_accuracy": 0.8520858403529884,
+      "fit_seconds": 37.0,
+      "converged": true
+    },
+    {
+      "C": 1.0,
+      "val_macro_f1": 0.8377666208780994,
+      "val_accuracy": 0.8588547934215804,
+      "fit_seconds": 56.5,
+      "converged": true
+    },
+    {
+      "C": 3.0,
+      "val_macro_f1": 0.8397946225617909,
+      "val_accuracy": 0.8609606899318091,
+      "fit_seconds": 68.7,
+      "converged": true
+    },
+    {
+      "C": 10.0,
+      "val_macro_f1": 0.8380149426759219,
+      "val_accuracy": 0.85955675892499,
+      "fit_seconds": 66.6,
+      "converged": true
+    },
+    {
+      "C": 30.0,
+      "val_macro_f1": 0.8353614191247288,
+      "val_accuracy": 0.8570998796630566,
+      "fit_seconds": 65.7,
+      "converged": true
+    }
+  ],
+  "best_C": 3.0,
+  "best_val_macro_f1": 0.8397946225617909,
+  "test": {
+    "n": 257497,
+    "macro_f1": 0.8651199617222479,
+    "accuracy": 0.880134525839136,
+    "per_class": {
+      "benzos": {
+        "precision": 0.8375900916660836,
+        "recall": 0.8893897364771152,
+        "f1-score": 0.8627130656224099,
+        "support": 40376.0
+      },
+      "ketamine": {
+        "precision": 0.8568157882686936,
+        "recall": 0.8528714676390154,
+        "f1-score": 0.8548390780968044,
+        "support": 21940.0
+      },
+      "kratom": {
+        "precision": 0.8782743308754634,
+        "recall": 0.848645882538183,
+        "f1-score": 0.8632059418229865,
+        "support": 25404.0
+      },
+      "lsd": {
+        "precision": 0.951270441357482,
+        "recall": 0.9131939315932732,
+        "f1-score": 0.9318433829624606,
+        "support": 94786.0
+      },
+      "opioids": {
+        "precision": 0.8303097899073589,
+        "recall": 0.8528476573459273,
+        "f1-score": 0.84142782999827,
+        "support": 42772.0
+      },
+      "stimulants": {
+        "precision": 0.8229520007204395,
+        "recall": 0.8508954343710233,
+        "f1-score": 0.8366904718305561,
+        "support": 32219.0
+      },
+      "accuracy": 0.880134525839136,
+      "macro avg": {
+        "precision": 0.8628687404659202,
+        "recall": 0.8679740183274229,
+        "f1-score": 0.8651199617222479,
+        "support": 257497.0
+      },
+      "weighted avg": {
+        "precision": 0.882047472152782,
+        "recall": 0.880134525839136,
+        "f1-score": 0.8807463551465062,
+        "support": 257497.0
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "benzos",
+        "ketamine",
+        "kratom",
+        "lsd",
+        "opioids",
+        "stimulants"
+      ],
+      "matrix": [
+        [
+          35910,
+          311,
+          432,
+          660,
+          2005,
+          1058
+        ],
+        [
+          386,
+          18712,
+          314,
+          1158,
+          709,
+          661
+        ],
+        [
+          828,
+          336,
+          21559,
+          736,
+          1465,
+          480
+        ],
+        [
+          2222,
+          1415,
+          655,
+          86558,
+          1614,
+          2322
+        ],
+        [
+          2259,
+          493,
+          1310,
+          855,
+          36478,
+          1377
+        ],
+        [
+          1268,
+          572,
+          277,
+          1025,
+          1662,
+          27415
+        ]
+      ]
+    },
+    "by_year": {
+      "2023": {
+        "n": 82501,
+        "macro_f1": 0.8621299005666619,
+        "accuracy": 0.8785348056387196
+      },
+      "2024": {
+        "n": 73730,
+        "macro_f1": 0.8666193547036674,
+        "accuracy": 0.8817442018174421
+      },
+      "2025": {
+        "n": 61729,
+        "macro_f1": 0.863149608620389,
+        "accuracy": 0.8806071700497335
+      },
+      "2026": {
+        "n": 39537,
+        "macro_f1": 0.8645313689820967,
+        "accuracy": 0.8797329084149025
+      }
+    }
+  },
+  "top_terms": {
+    "benzos": [
+      {
+        "term": "benzos",
+        "weight": 20.6213,
+        "in_lexicon": true
+      },
+      {
+        "term": "xanax",
+        "weight": 20.5868,
+        "in_lexicon": true
+      },
+      {
+        "term": "benzo",
+        "weight": 18.4013,
+        "in_lexicon": true
+      },
+      {
+        "term": "valium",
+        "weight": 15.2297,
+        "in_lexicon": true
+      },
+      {
+        "term": "clonazepam",
+        "weight": 15.1249,
+        "in_lexicon": true
+      },
+      {
+        "term": "klonopin",
+        "weight": 14.0461,
+        "in_lexicon": true
+      },
+      {
+        "term": "bars",
+        "weight": 13.9185,
+        "in_lexicon": true
+      },
+      {
+        "term": "xans",
+        "weight": 12.7413,
+        "in_lexicon": true
+      },
+      {
+        "term": "alprazolam",
+        "weight": 12.5349,
+        "in_lexicon": true
+      },
+      {
+        "term": "diazepam",
+        "weight": 12.4646,
+        "in_lexicon": true
+      },
+      {
+        "term": "ativan",
+        "weight": 11.9947,
+        "in_lexicon": true
+      },
+      {
+        "term": "kpins",
+        "weight": 10.9243,
+        "in_lexicon": false
+      },
+      {
+        "term": "clonazolam",
+        "weight": 10.8294,
+        "in_lexicon": true
+      },
+      {
+        "term": "benzodiazepines",
+        "weight": 10.3492,
+        "in_lexicon": true
+      },
+      {
+        "term": "etizolam",
+        "weight": 10.3428,
+        "in_lexicon": true
+      },
+      {
+        "term": "alp",
+        "weight": 9.801,
+        "in_lexicon": false
+      },
+      {
+        "term": "xan",
+        "weight": 9.5721,
+        "in_lexicon": true
+      },
+      {
+        "term": "bromazolam",
+        "weight": 9.3874,
+        "in_lexicon": true
+      },
+      {
+        "term": "lorazepam",
+        "weight": 9.2033,
+        "in_lexicon": true
+      },
+      {
+        "term": "2mg",
+        "weight": 9.1627,
+        "in_lexicon": false
+      }
+    ],
+    "ketamine": [
+      {
+        "term": "ketamine",
+        "weight": 35.1695,
+        "in_lexicon": true
+      },
+      {
+        "term": "ket",
+        "weight": 28.3152,
+        "in_lexicon": true
+      },
+      {
+        "term": "k",
+        "weight": 28.0254,
+        "in_lexicon": true
+      },
+      {
+        "term": "k-hole",
+        "weight": 12.641,
+        "in_lexicon": true
+      },
+      {
+        "term": "hole",
+        "weight": 10.1006,
+        "in_lexicon": false
+      },
+      {
+        "term": "keta",
+        "weight": 9.583,
+        "in_lexicon": false
+      },
+      {
+        "term": "bladder",
+        "weight": 8.803,
+        "in_lexicon": false
+      },
+      {
+        "term": "khole",
+        "weight": 8.3684,
+        "in_lexicon": true
+      },
+      {
+        "term": "bumps",
+        "weight": 8.0821,
+        "in_lexicon": false
+      },
+      {
+        "term": "lines",
+        "weight": 7.5136,
+        "in_lexicon": false
+      },
+      {
+        "term": "wonky",
+        "weight": 7.1164,
+        "in_lexicon": false
+      },
+      {
+        "term": "ketamin",
+        "weight": 6.8217,
+        "in_lexicon": false
+      },
+      {
+        "term": "shards",
+        "weight": 6.734,
+        "in_lexicon": false
+      },
+      {
+        "term": "2fdck",
+        "weight": 6.6753,
+        "in_lexicon": false
+      },
+      {
+        "term": "ketty",
+        "weight": 6.5272,
+        "in_lexicon": true
+      },
+      {
+        "term": "infusion",
+        "weight": 6.4668,
+        "in_lexicon": false
+      },
+      {
+        "term": "line",
+        "weight": 6.366,
+        "in_lexicon": false
+      },
+      {
+        "term": "gram",
+        "weight": 6.2373,
+        "in_lexicon": false
+      },
+      {
+        "term": "cramps",
+        "weight": 6.1847,
+        "in_lexicon": false
+      },
+      {
+        "term": "bump",
+        "weight": 6.0101,
+        "in_lexicon": false
+      }
+    ],
+    "kratom": [
+      {
+        "term": "kratom",
+        "weight": 39.455,
+        "in_lexicon": true
+      },
+      {
+        "term": "strain",
+        "weight": 11.498,
+        "in_lexicon": false
+      },
+      {
+        "term": "capsules",
+        "weight": 10.7244,
+        "in_lexicon": false
+      },
+      {
+        "term": "strains",
+        "weight": 10.2233,
+        "in_lexicon": false
+      },
+      {
+        "term": "grams",
+        "weight": 9.621,
+        "in_lexicon": false
+      },
+      {
+        "term": "extract",
+        "weight": 9.3359,
+        "in_lexicon": false
+      },
+      {
+        "term": "gpd",
+        "weight": 7.7739,
+        "in_lexicon": false
+      },
+      {
+        "term": "red",
+        "weight": 7.6484,
+        "in_lexicon": false
+      },
+      {
+        "term": "extracts",
+        "weight": 7.5143,
+        "in_lexicon": false
+      },
+      {
+        "term": "mitragynine",
+        "weight": 7.492,
+        "in_lexicon": true
+      },
+      {
+        "term": "plant",
+        "weight": 6.7711,
+        "in_lexicon": false
+      },
+      {
+        "term": "keaton",
+        "weight": 6.7699,
+        "in_lexicon": false
+      },
+      {
+        "term": "vendor",
+        "weight": 6.4339,
+        "in_lexicon": false
+      },
+      {
+        "term": "green",
+        "weight": 6.2112,
+        "in_lexicon": false
+      },
+      {
+        "term": "toss",
+        "weight": 6.0919,
+        "in_lexicon": false
+      },
+      {
+        "term": "tea",
+        "weight": 5.8431,
+        "in_lexicon": false
+      },
+      {
+        "term": "opms",
+        "weight": 5.7145,
+        "in_lexicon": false
+      },
+      {
+        "term": "aka",
+        "weight": 5.6464,
+        "in_lexicon": false
+      },
+      {
+        "term": "fda",
+        "weight": 5.524,
+        "in_lexicon": false
+      },
+      {
+        "term": "pain",
+        "weight": 5.4946,
+        "in_lexicon": false
+      }
+    ],
+    "lsd": [
+      {
+        "term": "lsd",
+        "weight": 30.07,
+        "in_lexicon": true
+      },
+      {
+        "term": "trip",
+        "weight": 21.0263,
+        "in_lexicon": false
+      },
+      {
+        "term": "acid",
+        "weight": 20.8566,
+        "in_lexicon": true
+      },
+      {
+        "term": "tripping",
+        "weight": 18.2935,
+        "in_lexicon": false
+      },
+      {
+        "term": "tabs",
+        "weight": 17.1816,
+        "in_lexicon": true
+      },
+      {
+        "term": "tab",
+        "weight": 16.0666,
+        "in_lexicon": true
+      },
+      {
+        "term": "tripped",
+        "weight": 10.8127,
+        "in_lexicon": false
+      },
+      {
+        "term": "ug",
+        "weight": 10.6116,
+        "in_lexicon": false
+      },
+      {
+        "term": "trips",
+        "weight": 10.4006,
+        "in_lexicon": false
+      },
+      {
+        "term": "psychedelics",
+        "weight": 9.5562,
+        "in_lexicon": false
+      },
+      {
+        "term": "200ug",
+        "weight": 8.6604,
+        "in_lexicon": false
+      },
+      {
+        "term": "lucy",
+        "weight": 8.344,
+        "in_lexicon": true
+      },
+      {
+        "term": "trippy",
+        "weight": 7.5618,
+        "in_lexicon": false
+      },
+      {
+        "term": "100ug",
+        "weight": 7.3359,
+        "in_lexicon": false
+      },
+      {
+        "term": "blotter",
+        "weight": 7.3348,
+        "in_lexicon": true
+      },
+      {
+        "term": "microdosing",
+        "weight": 7.2478,
+        "in_lexicon": false
+      },
+      {
+        "term": "300ug",
+        "weight": 7.1648,
+        "in_lexicon": false
+      },
+      {
+        "term": "psychedelic",
+        "weight": 6.9573,
+        "in_lexicon": false
+      },
+      {
+        "term": "hppd",
+        "weight": 6.8178,
+        "in_lexicon": false
+      },
+      {
+        "term": "visuals",
+        "weight": 6.7657,
+        "in_lexicon": false
+      }
+    ],
+    "opioids": [
+      {
+        "term": "oxy",
+        "weight": 21.1339,
+        "in_lexicon": true
+      },
+      {
+        "term": "opiates",
+        "weight": 18.3978,
+        "in_lexicon": true
+      },
+      {
+        "term": "heroin",
+        "weight": 14.5865,
+        "in_lexicon": true
+      },
+      {
+        "term": "oxycodone",
+        "weight": 14.2879,
+        "in_lexicon": true
+      },
+      {
+        "term": "morphine",
+        "weight": 14.273,
+        "in_lexicon": true
+      },
+      {
+        "term": "fent",
+        "weight": 14.0376,
+        "in_lexicon": true
+      },
+      {
+        "term": "opiate",
+        "weight": 13.4131,
+        "in_lexicon": true
+      },
+      {
+        "term": "tramadol",
+        "weight": 11.6945,
+        "in_lexicon": true
+      },
+      {
+        "term": "h",
+        "weight": 11.582,
+        "in_lexicon": false
+      },
+      {
+        "term": "codeine",
+        "weight": 11.1862,
+        "in_lexicon": true
+      },
+      {
+        "term": "opioids",
+        "weight": 11.1116,
+        "in_lexicon": true
+      },
+      {
+        "term": "fentanyl",
+        "weight": 11.0353,
+        "in_lexicon": true
+      },
+      {
+        "term": "suboxone",
+        "weight": 10.7761,
+        "in_lexicon": true
+      },
+      {
+        "term": "hydrocodone",
+        "weight": 10.443,
+        "in_lexicon": true
+      },
+      {
+        "term": "opioid",
+        "weight": 10.2581,
+        "in_lexicon": true
+      },
+      {
+        "term": "dope",
+        "weight": 10.248,
+        "in_lexicon": false
+      },
+      {
+        "term": "dilaudid",
+        "weight": 10.0302,
+        "in_lexicon": true
+      },
+      {
+        "term": "opium",
+        "weight": 9.8095,
+        "in_lexicon": true
+      },
+      {
+        "term": "tapentadol",
+        "weight": 9.7797,
+        "in_lexicon": true
+      },
+      {
+        "term": "oxys",
+        "weight": 9.4803,
+        "in_lexicon": true
+      }
+    ],
+    "stimulants": [
+      {
+        "term": "meth",
+        "weight": 22.6497,
+        "in_lexicon": true
+      },
+      {
+        "term": "adderall",
+        "weight": 18.1362,
+        "in_lexicon": true
+      },
+      {
+        "term": "stims",
+        "weight": 17.9958,
+        "in_lexicon": true
+      },
+      {
+        "term": "vyvanse",
+        "weight": 17.9184,
+        "in_lexicon": true
+      },
+      {
+        "term": "amphetamine",
+        "weight": 15.581,
+        "in_lexicon": true
+      },
+      {
+        "term": "stim",
+        "weight": 14.9983,
+        "in_lexicon": true
+      },
+      {
+        "term": "speed",
+        "weight": 14.6362,
+        "in_lexicon": false
+      },
+      {
+        "term": "ritalin",
+        "weight": 12.7261,
+        "in_lexicon": true
+      },
+      {
+        "term": "methylphenidate",
+        "weight": 11.2133,
+        "in_lexicon": true
+      },
+      {
+        "term": "spun",
+        "weight": 10.3213,
+        "in_lexicon": false
+      },
+      {
+        "term": "addy",
+        "weight": 10.0225,
+        "in_lexicon": true
+      },
+      {
+        "term": "stimulants",
+        "weight": 9.8906,
+        "in_lexicon": true
+      },
+      {
+        "term": "amphetamines",
+        "weight": 9.8504,
+        "in_lexicon": true
+      },
+      {
+        "term": "ice",
+        "weight": 9.7102,
+        "in_lexicon": true
+      },
+      {
+        "term": "methamphetamine",
+        "weight": 9.6095,
+        "in_lexicon": true
+      },
+      {
+        "term": "focalin",
+        "weight": 9.3112,
+        "in_lexicon": true
+      },
+      {
+        "term": "dextroamphetamine",
+        "weight": 9.2921,
+        "in_lexicon": true
+      },
+      {
+        "term": "concerta",
+        "weight": 9.0492,
+        "in_lexicon": true
+      },
+      {
+        "term": "tweaking",
+        "weight": 8.5798,
+        "in_lexicon": false
+      },
+      {
+        "term": "dexedrine",
+        "weight": 8.499,
+        "in_lexicon": true
+      }
+    ]
+  },
+  "total_seconds": 371.6,
+  "test_including_excluded": {
+    "n": 300457,
+    "macro_f1": 0.8679495297254345,
+    "accuracy": 0.8820064102350752,
+    "per_class": {
+      "benzos": {
+        "precision": 0.8479438161394646,
+        "recall": 0.8918206335788753,
+        "f1-score": 0.8693289387206576,
+        "support": 49686.0
+      },
+      "ketamine": {
+        "precision": 0.8564854063219087,
+        "recall": 0.8543126359023919,
+        "f1-score": 0.8553976413667977,
+        "support": 24834.0
+      },
+      "kratom": {
+        "precision": 0.881141100102494,
+        "recall": 0.8541480377545951,
+        "f1-score": 0.867434625409905,
+        "support": 30195.0
+      },
+      "lsd": {
+        "precision": 0.9509729519361744,
+        "recall": 0.9143731172937677,
+        "f1-score": 0.932313973120177,
+        "support": 106894.0
+      },
+      "opioids": {
+        "precision": 0.8397311787921662,
+        "recall": 0.8566355211182012,
+        "f1-score": 0.8480991238295792,
+        "support": 52656.0
+      },
+      "stimulants": {
+        "precision": 0.8188142208533574,
+        "recall": 0.852094385499558,
+        "f1-score": 0.8351228759054905,
+        "support": 36192.0
+      },
+      "accuracy": 0.8820064102350752,
+      "macro avg": {
+        "precision": 0.8658481123575942,
+        "recall": 0.8705640551912315,
+        "f1-score": 0.8679495297254345,
+        "support": 300457.0
+      },
+      "weighted avg": {
+        "precision": 0.8836927164378563,
+        "recall": 0.8820064102350752,
+        "f1-score": 0.8825544274923859,
+        "support": 300457.0
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "benzos",
+        "ketamine",
+        "kratom",
+        "lsd",
+        "opioids",
+        "stimulants"
+      ],
+      "matrix": [
+        [
+          44311,
+          359,
+          504,
+          788,
+          2478,
+          1246
+        ],
+        [
+          444,
+          21216,
+          350,
+          1291,
+          791,
+          742
+        ],
+        [
+          919,
+          374,
+          25791,
+          832,
+          1725,
+          554
+        ],
+        [
+          2464,
+          1591,
+          723,
+          97741,
+          1769,
+          2606
+        ],
+        [
+          2675,
+          602,
+          1591,
+          1005,
+          45107,
+          1676
+        ],
+        [
+          1444,
+          629,
+          311,
+          1123,
+          1846,
+          30839
+        ]
+      ]
+    },
+    "by_year": {
+      "2022": {
+        "n": 8023,
+        "macro_f1": 0.8819935024890614,
+        "accuracy": 0.9007852424280195
+      },
+      "2023": {
+        "n": 100841,
+        "macro_f1": 0.8662808494635473,
+        "accuracy": 0.8813478644598923
+      },
+      "2024": {
+        "n": 82919,
+        "macro_f1": 0.8685084784543339,
+        "accuracy": 0.8825600887613213
+      },
+      "2025": {
+        "n": 66628,
+        "macro_f1": 0.8639885019782566,
+        "accuracy": 0.8811010386023894
+      },
+      "2026": {
+        "n": 42046,
+        "macro_f1": 0.8662482770160692,
+        "accuracy": 0.8803453360605051
+      }
+    }
+  }
+}

@@ -1,0 +1,851 @@
+{
+  "status": "completed",
+  "model": "tfidf_logreg",
+  "config": {
+    "split": "random",
+    "text_col": "text_masked",
+    "frac": 1.0,
+    "val_frac": 1.0,
+    "c_grid": "0.1,0.3,1,3,10,30",
+    "ngram_max": 2,
+    "min_df": 5,
+    "max_features": 300000,
+    "max_iter": 2000,
+    "top_k": 20,
+    "seed": 42,
+    "data_dir": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\data\\processed",
+    "out_dir": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\outputs",
+    "run_name": "tfidf_random_text_masked",
+    "lexicon": "C:\\Users\\cezar\\Desktop\\Uni\\DLP\\drug_trends_tracking\\scripts\\lexicon.json",
+    "c_values": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0
+    ],
+    "classes": [
+      "benzos",
+      "ketamine",
+      "kratom",
+      "lsd",
+      "opioids",
+      "stimulants"
+    ],
+    "n_terms": 300000,
+    "class_weight": null,
+    "n_train": 265626,
+    "n_val": 51820,
+    "n_test": 53528
+  },
+  "tuning": [
+    {
+      "C": 0.1,
+      "val_macro_f1": 0.6594527308022661,
+      "val_accuracy": 0.7132188344268622,
+      "fit_seconds": 75.5,
+      "converged": true
+    },
+    {
+      "C": 0.3,
+      "val_macro_f1": 0.6877418350117575,
+      "val_accuracy": 0.7356619065997684,
+      "fit_seconds": 116.4,
+      "converged": true
+    },
+    {
+      "C": 1.0,
+      "val_macro_f1": 0.7028274341211619,
+      "val_accuracy": 0.7473176379776149,
+      "fit_seconds": 159.9,
+      "converged": true
+    },
+    {
+      "C": 3.0,
+      "val_macro_f1": 0.7004461110145916,
+      "val_accuracy": 0.7450019297568506,
+      "fit_seconds": 189.9,
+      "converged": true
+    },
+    {
+      "C": 10.0,
+      "val_macro_f1": 0.693391310610111,
+      "val_accuracy": 0.7377460439984562,
+      "fit_seconds": 168.8,
+      "converged": true
+    },
+    {
+      "C": 30.0,
+      "val_macro_f1": 0.6757715214711476,
+      "val_accuracy": 0.7216518718641451,
+      "fit_seconds": 423.5,
+      "converged": true
+    }
+  ],
+  "best_C": 1.0,
+  "best_val_macro_f1": 0.7028274341211619,
+  "test": {
+    "n": 53528,
+    "macro_f1": 0.7067549299491809,
+    "accuracy": 0.7516813630249589,
+    "per_class": {
+      "benzos": {
+        "precision": 0.7393131727319323,
+        "recall": 0.7309953375228055,
+        "f1-score": 0.7351307272819938,
+        "support": 9866.0
+      },
+      "ketamine": {
+        "precision": 0.6031007751937985,
+        "recall": 0.6043500776799585,
+        "f1-score": 0.6037247801345059,
+        "support": 3862.0
+      },
+      "kratom": {
+        "precision": 0.6171839856050383,
+        "recall": 0.7686274509803922,
+        "f1-score": 0.6846307385229541,
+        "support": 5355.0
+      },
+      "lsd": {
+        "precision": 0.9046760624931717,
+        "recall": 0.8383618507644022,
+        "f1-score": 0.8702574881765633,
+        "support": 19754.0
+      },
+      "opioids": {
+        "precision": 0.6878754171301446,
+        "recall": 0.6839951332817166,
+        "f1-score": 0.6859297875880428,
+        "support": 9041.0
+      },
+      "stimulants": {
+        "precision": 0.6448299090602897,
+        "recall": 0.6776991150442477,
+        "f1-score": 0.6608560579910252,
+        "support": 5650.0
+      },
+      "accuracy": 0.7516813630249589,
+      "macro avg": {
+        "precision": 0.6994965537023958,
+        "recall": 0.7173381608789203,
+        "f1-score": 0.7067549299491809,
+        "support": 53528.0
+      },
+      "weighted avg": {
+        "precision": 0.7596323563339011,
+        "recall": 0.7516813630249589,
+        "f1-score": 0.7543150653808596,
+        "support": 53528.0
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "benzos",
+        "ketamine",
+        "kratom",
+        "lsd",
+        "opioids",
+        "stimulants"
+      ],
+      "matrix": [
+        [
+          7212,
+          168,
+          561,
+          421,
+          997,
+          507
+        ],
+        [
+          167,
+          2334,
+          300,
+          481,
+          293,
+          287
+        ],
+        [
+          298,
+          126,
+          4116,
+          200,
+          477,
+          138
+        ],
+        [
+          659,
+          719,
+          707,
+          16561,
+          475,
+          633
+        ],
+        [
+          1001,
+          290,
+          712,
+          310,
+          6184,
+          544
+        ],
+        [
+          418,
+          233,
+          273,
+          333,
+          564,
+          3829
+        ]
+      ]
+    },
+    "by_year": {
+      "2021": {
+        "n": 11819,
+        "macro_f1": 0.6743777188118542,
+        "accuracy": 0.7466790760639648
+      },
+      "2022": {
+        "n": 11464,
+        "macro_f1": 0.6723929891060134,
+        "accuracy": 0.7351709699930217
+      },
+      "2023": {
+        "n": 10440,
+        "macro_f1": 0.7096974393376857,
+        "accuracy": 0.7461685823754789
+      },
+      "2024": {
+        "n": 8487,
+        "macro_f1": 0.7256374144521424,
+        "accuracy": 0.7644632968068811
+      },
+      "2025": {
+        "n": 6945,
+        "macro_f1": 0.7285176432604135,
+        "accuracy": 0.7624190064794817
+      },
+      "2026": {
+        "n": 4373,
+        "macro_f1": 0.7539415498249342,
+        "accuracy": 0.7797850445918134
+      }
+    }
+  },
+  "top_terms": {
+    "benzos": [
+      {
+        "term": "1mg",
+        "weight": 12.6292,
+        "in_lexicon": false
+      },
+      {
+        "term": "2mg",
+        "weight": 12.4882,
+        "in_lexicon": false
+      },
+      {
+        "term": "kpins",
+        "weight": 10.0789,
+        "in_lexicon": false
+      },
+      {
+        "term": "anxiety",
+        "weight": 9.3062,
+        "in_lexicon": false
+      },
+      {
+        "term": "farmapram",
+        "weight": 8.1934,
+        "in_lexicon": false
+      },
+      {
+        "term": "alp",
+        "weight": 8.185,
+        "in_lexicon": false
+      },
+      {
+        "term": "5mg",
+        "weight": 8.1644,
+        "in_lexicon": false
+      },
+      {
+        "term": "bar",
+        "weight": 8.1186,
+        "in_lexicon": false
+      },
+      {
+        "term": "kpin",
+        "weight": 8.0142,
+        "in_lexicon": false
+      },
+      {
+        "term": "barred",
+        "weight": 7.7887,
+        "in_lexicon": false
+      },
+      {
+        "term": "3mg",
+        "weight": 7.768,
+        "in_lexicon": false
+      },
+      {
+        "term": "bromazepam",
+        "weight": 7.7668,
+        "in_lexicon": false
+      },
+      {
+        "term": "midazolam",
+        "weight": 7.7417,
+        "in_lexicon": false
+      },
+      {
+        "term": "bromaz",
+        "weight": 7.5154,
+        "in_lexicon": false
+      },
+      {
+        "term": "taper",
+        "weight": 6.9536,
+        "in_lexicon": false
+      },
+      {
+        "term": "blackout",
+        "weight": 6.7619,
+        "in_lexicon": false
+      },
+      {
+        "term": "farmaprams",
+        "weight": 6.6796,
+        "in_lexicon": false
+      },
+      {
+        "term": "4mg",
+        "weight": 6.4557,
+        "in_lexicon": false
+      },
+      {
+        "term": "script",
+        "weight": 6.3097,
+        "in_lexicon": false
+      },
+      {
+        "term": "6mg",
+        "weight": 6.3094,
+        "in_lexicon": false
+      }
+    ],
+    "ketamine": [
+      {
+        "term": "bladder",
+        "weight": 12.0512,
+        "in_lexicon": false
+      },
+      {
+        "term": "hole",
+        "weight": 11.8984,
+        "in_lexicon": false
+      },
+      {
+        "term": "bumps",
+        "weight": 11.6537,
+        "in_lexicon": false
+      },
+      {
+        "term": "<mask> hole",
+        "weight": 9.1627,
+        "in_lexicon": false
+      },
+      {
+        "term": "cramps",
+        "weight": 8.6455,
+        "in_lexicon": false
+      },
+      {
+        "term": "bump",
+        "weight": 8.2856,
+        "in_lexicon": false
+      },
+      {
+        "term": "lines",
+        "weight": 7.7133,
+        "in_lexicon": false
+      },
+      {
+        "term": "holing",
+        "weight": 7.6939,
+        "in_lexicon": false
+      },
+      {
+        "term": "keta",
+        "weight": 7.4836,
+        "in_lexicon": false
+      },
+      {
+        "term": "wonky",
+        "weight": 7.466,
+        "in_lexicon": false
+      },
+      {
+        "term": "<mask> cramps",
+        "weight": 7.2921,
+        "in_lexicon": false
+      },
+      {
+        "term": "troches",
+        "weight": 7.2313,
+        "in_lexicon": false
+      },
+      {
+        "term": "holed",
+        "weight": 6.9765,
+        "in_lexicon": false
+      },
+      {
+        "term": "gram",
+        "weight": 6.8268,
+        "in_lexicon": false
+      },
+      {
+        "term": "line",
+        "weight": 6.379,
+        "in_lexicon": false
+      },
+      {
+        "term": "ketamin",
+        "weight": 6.3632,
+        "in_lexicon": false
+      },
+      {
+        "term": "dissociative",
+        "weight": 6.0821,
+        "in_lexicon": false
+      },
+      {
+        "term": "nasal",
+        "weight": 5.9571,
+        "in_lexicon": false
+      },
+      {
+        "term": "2fdck",
+        "weight": 5.85,
+        "in_lexicon": false
+      },
+      {
+        "term": "nose",
+        "weight": 5.598,
+        "in_lexicon": false
+      }
+    ],
+    "kratom": [
+      {
+        "term": "grams",
+        "weight": 10.7334,
+        "in_lexicon": false
+      },
+      {
+        "term": "capsules",
+        "weight": 10.1214,
+        "in_lexicon": false
+      },
+      {
+        "term": "strains",
+        "weight": 10.0187,
+        "in_lexicon": false
+      },
+      {
+        "term": "strain",
+        "weight": 9.9905,
+        "in_lexicon": false
+      },
+      {
+        "term": "extract",
+        "weight": 9.7684,
+        "in_lexicon": false
+      },
+      {
+        "term": "gpd",
+        "weight": 9.0672,
+        "in_lexicon": false
+      },
+      {
+        "term": "extracts",
+        "weight": 7.9082,
+        "in_lexicon": false
+      },
+      {
+        "term": "leaf",
+        "weight": 7.2923,
+        "in_lexicon": false
+      },
+      {
+        "term": "plant",
+        "weight": 7.2667,
+        "in_lexicon": false
+      },
+      {
+        "term": "ban",
+        "weight": 7.2578,
+        "in_lexicon": false
+      },
+      {
+        "term": "red",
+        "weight": 7.0146,
+        "in_lexicon": false
+      },
+      {
+        "term": "green",
+        "weight": 6.326,
+        "in_lexicon": false
+      },
+      {
+        "term": "tea",
+        "weight": 6.2261,
+        "in_lexicon": false
+      },
+      {
+        "term": "pain",
+        "weight": 6.1787,
+        "in_lexicon": false
+      },
+      {
+        "term": "powder",
+        "weight": 5.8565,
+        "in_lexicon": false
+      },
+      {
+        "term": "toss",
+        "weight": 5.7375,
+        "in_lexicon": false
+      },
+      {
+        "term": "alkaloids",
+        "weight": 5.6144,
+        "in_lexicon": false
+      },
+      {
+        "term": "5g",
+        "weight": 5.5322,
+        "in_lexicon": false
+      },
+      {
+        "term": "vendor",
+        "weight": 5.144,
+        "in_lexicon": false
+      },
+      {
+        "term": "kava",
+        "weight": 5.0448,
+        "in_lexicon": false
+      }
+    ],
+    "lsd": [
+      {
+        "term": "trip",
+        "weight": 20.5264,
+        "in_lexicon": false
+      },
+      {
+        "term": "tripping",
+        "weight": 18.2197,
+        "in_lexicon": false
+      },
+      {
+        "term": "ug",
+        "weight": 11.0088,
+        "in_lexicon": false
+      },
+      {
+        "term": "trips",
+        "weight": 10.943,
+        "in_lexicon": false
+      },
+      {
+        "term": "tripped",
+        "weight": 10.3669,
+        "in_lexicon": false
+      },
+      {
+        "term": "psychedelics",
+        "weight": 9.2086,
+        "in_lexicon": false
+      },
+      {
+        "term": "200ug",
+        "weight": 9.1835,
+        "in_lexicon": false
+      },
+      {
+        "term": "100ug",
+        "weight": 9.1445,
+        "in_lexicon": false
+      },
+      {
+        "term": "shrooms",
+        "weight": 8.9162,
+        "in_lexicon": false
+      },
+      {
+        "term": "visuals",
+        "weight": 8.3234,
+        "in_lexicon": false
+      },
+      {
+        "term": "150ug",
+        "weight": 8.0402,
+        "in_lexicon": false
+      },
+      {
+        "term": "gel <mask>",
+        "weight": 7.6983,
+        "in_lexicon": false
+      },
+      {
+        "term": "300ug",
+        "weight": 7.5908,
+        "in_lexicon": false
+      },
+      {
+        "term": "gel",
+        "weight": 6.7588,
+        "in_lexicon": false
+      },
+      {
+        "term": "250ug",
+        "weight": 6.47,
+        "in_lexicon": false
+      },
+      {
+        "term": "dropping",
+        "weight": 6.4357,
+        "in_lexicon": false
+      },
+      {
+        "term": "<mask> of",
+        "weight": 6.319,
+        "in_lexicon": false
+      },
+      {
+        "term": "psychedelic",
+        "weight": 6.3156,
+        "in_lexicon": false
+      },
+      {
+        "term": "dropped",
+        "weight": 6.2578,
+        "in_lexicon": false
+      },
+      {
+        "term": "2 <mask>",
+        "weight": 6.168,
+        "in_lexicon": false
+      }
+    ],
+    "opioids": [
+      {
+        "term": "h",
+        "weight": 11.4032,
+        "in_lexicon": false
+      },
+      {
+        "term": "nod",
+        "weight": 9.7986,
+        "in_lexicon": false
+      },
+      {
+        "term": "dope",
+        "weight": 9.2647,
+        "in_lexicon": false
+      },
+      {
+        "term": "nodding",
+        "weight": 8.9128,
+        "in_lexicon": false
+      },
+      {
+        "term": "hydro",
+        "weight": 8.1929,
+        "in_lexicon": false
+      },
+      {
+        "term": "poppy",
+        "weight": 7.6868,
+        "in_lexicon": false
+      },
+      {
+        "term": "hydros",
+        "weight": 7.5169,
+        "in_lexicon": false
+      },
+      {
+        "term": "30s",
+        "weight": 7.4251,
+        "in_lexicon": false
+      },
+      {
+        "term": "blues",
+        "weight": 7.1496,
+        "in_lexicon": false
+      },
+      {
+        "term": "wd",
+        "weight": 7.0672,
+        "in_lexicon": false
+      },
+      {
+        "term": "narcan",
+        "weight": 7.0557,
+        "in_lexicon": false
+      },
+      {
+        "term": "dhc",
+        "weight": 7.0482,
+        "in_lexicon": false
+      },
+      {
+        "term": "8mg",
+        "weight": 6.988,
+        "in_lexicon": false
+      },
+      {
+        "term": "pills",
+        "weight": 6.7189,
+        "in_lexicon": false
+      },
+      {
+        "term": "pain",
+        "weight": 6.7031,
+        "in_lexicon": false
+      },
+      {
+        "term": "dihydrocodeine",
+        "weight": 6.6304,
+        "in_lexicon": false
+      },
+      {
+        "term": "odsmt",
+        "weight": 6.6213,
+        "in_lexicon": false
+      },
+      {
+        "term": "withdrawal",
+        "weight": 6.5737,
+        "in_lexicon": false
+      },
+      {
+        "term": "cwe",
+        "weight": 6.3612,
+        "in_lexicon": false
+      },
+      {
+        "term": "naloxone",
+        "weight": 5.9651,
+        "in_lexicon": false
+      }
+    ],
+    "stimulants": [
+      {
+        "term": "speed",
+        "weight": 14.736,
+        "in_lexicon": false
+      },
+      {
+        "term": "adhd",
+        "weight": 11.1298,
+        "in_lexicon": false
+      },
+      {
+        "term": "dex",
+        "weight": 9.7556,
+        "in_lexicon": false
+      },
+      {
+        "term": "stimfapping",
+        "weight": 8.8261,
+        "in_lexicon": false
+      },
+      {
+        "term": "amph",
+        "weight": 8.708,
+        "in_lexicon": false
+      },
+      {
+        "term": "comedown",
+        "weight": 8.5065,
+        "in_lexicon": false
+      },
+      {
+        "term": "4mmc",
+        "weight": 8.4167,
+        "in_lexicon": false
+      },
+      {
+        "term": "spun",
+        "weight": 8.279,
+        "in_lexicon": false
+      },
+      {
+        "term": "binge",
+        "weight": 8.2412,
+        "in_lexicon": false
+      },
+      {
+        "term": "stimfap",
+        "weight": 8.1369,
+        "in_lexicon": false
+      },
+      {
+        "term": "dexamphetamine",
+        "weight": 7.6718,
+        "in_lexicon": false
+      },
+      {
+        "term": "tweaking",
+        "weight": 7.653,
+        "in_lexicon": false
+      },
+      {
+        "term": "mephedrone",
+        "weight": 7.6013,
+        "in_lexicon": false
+      },
+      {
+        "term": "ir",
+        "weight": 7.5786,
+        "in_lexicon": false
+      },
+      {
+        "term": "xr",
+        "weight": 7.4441,
+        "in_lexicon": false
+      },
+      {
+        "term": "dopamine",
+        "weight": 7.4245,
+        "in_lexicon": false
+      },
+      {
+        "term": "porn",
+        "weight": 6.7854,
+        "in_lexicon": false
+      },
+      {
+        "term": "stimmed",
+        "weight": 6.6623,
+        "in_lexicon": false
+      },
+      {
+        "term": "modafinil",
+        "weight": 6.6502,
+        "in_lexicon": false
+      },
+      {
+        "term": "tweaker",
+        "weight": 6.6079,
+        "in_lexicon": false
+      }
+    ]
+  },
+  "total_seconds": 1175.8
+}
