@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "model_dir": "/kaggle/input/datasets/andreidunuta/roberta-models/roberta_models/random_text_seed42/best_model",
+    "data": "/kaggle/input/datasets/andreidunuta/drug-trends-data/general_posts.parquet",
+    "text_col": "text",
+    "split_col": null,
+    "split_value": null,
+    "keep_cols": [],
+    "max_length": 256,
+    "chunk_size": 100000,
+    "n_posts": 378662,
+    "classes": [
+      "benzos",
+      "ketamine",
+      "kratom",
+      "lsd",
+      "opioids",
+      "stimulants"
+    ]
+  },
+  "training_config": {
+    "split": "random",
+    "text_col": "text",
+    "frac": 1.0,
+    "val_frac": 1.0,
+    "max_length": 256,
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "data_dir": "/kaggle/input/datasets/andreidunuta/drug-trends-data",
+    "out_dir": "/kaggle/working",
+    "run_name": "random_text_seed42",
+    "model_name": "roberta-base",
+    "resume_from": null,
+    "fresh": false,
+    "time_limit_hours": 11.0,
+    "num_workers": 2,
+    "log_every": 200,
+    "gpu": "Tesla T4",
+    "classes": [
+      "benzos",
+      "ketamine",
+      "kratom",
+      "lsd",
+      "opioids",
+      "stimulants"
+    ],
+    "n_train": 265626,
+    "n_val": 51820,
+    "n_test": 53528,
+    "class_weights": null
+  }
+}
