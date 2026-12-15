@@ -191,6 +191,9 @@ def find_extra_sources(args, labelled: pd.DataFrame, classes: list[str]) -> list
         if not isinstance(meta, dict) or "training_config" not in meta or "settings" not in meta:
             continue  # not a predict.py sidecar
         settings, cfg = meta["settings"], meta["training_config"]
+        if not cfg.get("split") or not cfg.get("text_col"):
+            log.warning("Skipping %s: no training settings in it (the model folder had no metrics.json)", meta_path.name)
+            continue
         # Paths inside the sidecar may come from Kaggle, so only the file *name* is compared.
         if Path(settings["data"]).name != "labelled.parquet":
             continue

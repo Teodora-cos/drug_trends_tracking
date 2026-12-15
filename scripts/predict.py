@@ -9,6 +9,8 @@ labelled.parquet.
 Output: one row per post, in the same order as the input (after filtering):
     id, month, [--keep-cols ...], pred_label, prob_<class> ...
 These column names are the same as in predictions_test.parquet.
+Next to it, <out>.json records the model, its training settings and the text column
+used; evaluate.py reads it.
 
 Speed (same techniques as train_roberta.py):
     * fp16 on the GPU (torch.autocast)
@@ -252,7 +254,8 @@ def main(argv: list[str] | None = None) -> None:
 
     if not (args.model_dir / "config.json").exists():
         sys.exit(f"No model found in {args.model_dir} (expected config.json from save_pretrained)")
-    resolve_settings(args, read_training_config(args.model_dir))
+    train_cfg = read_training_config(args.model_dir)
+    resolve_settings(args, train_cfg)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     use_amp = device.type == "cuda"
@@ -271,7 +274,8 @@ def main(argv: list[str] | None = None) -> None:
 
     collator = PadCollator(tokenizer.pad_token_id)
     parts_dir = args.out.with_name(args.out.name + ".parts")
-    prepare_parts_dir(parts_dir, run_manifest(args, len(df), classes))
+    manifest = run_manifest(args, len(df), classes)
+    prepare_parts_dir(parts_dir, manifest)
 
     n_chunks = (len(df) + args.chunk_size - 1) // args.chunk_size
     t_loop, n_done_now = time.time(), 0
@@ -310,6 +314,17 @@ def main(argv: list[str] | None = None) -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     result.to_parquet(args.out, index=False)
     shutil.rmtree(parts_dir)
+
+    # Sidecar file <out>.json: which model made these predictions, on which text.
+    # evaluate.py and trend_curves.py read it, so they never have to guess from file
+    # names. The full training config is copied in (not just a path to it), because
+    # paths from a Kaggle run do not exist on another machine.
+    if not train_cfg:
+        log.warning("No metrics.json found next to %s: training_config in %s will be empty, so "
+                    "evaluate.py and trend_curves.py cannot identify this model automatically",
+                    args.model_dir, args.out.with_suffix(".json").name)
+    sidecar = {"settings": manifest, "training_config": train_cfg}
+    args.out.with_suffix(".json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
 
     counts = result["pred_label"].value_counts().reindex(classes, fill_value=0)
     log.info("Predicted classes: %s", ", ".join(f"{c}: {n}" for c, n in counts.items()))
