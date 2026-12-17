@@ -1,0 +1,222 @@
+{
+  "status": "completed",
+  "config": {
+    "split": "random",
+    "text_col": "text",
+    "frac": 1.0,
+    "val_frac": 1.0,
+    "max_length": 256,
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "data_dir": "/kaggle/input/datasets/andreidunuta/drug-trends-data",
+    "out_dir": "/kaggle/working",
+    "run_name": "random_text_seed42",
+    "model_name": "roberta-base",
+    "resume_from": null,
+    "fresh": false,
+    "time_limit_hours": 11.0,
+    "num_workers": 2,
+    "log_every": 200,
+    "gpu": "Tesla T4",
+    "classes": [
+      "benzos",
+      "ketamine",
+      "kratom",
+      "lsd",
+      "opioids",
+      "stimulants"
+    ],
+    "n_train": 265626,
+    "n_val": 51820,
+    "n_test": 53528,
+    "class_weights": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.43689549715151504,
+      "val_macro_f1": 0.8854902434812142,
+      "val_accuracy": 0.9006754148977228,
+      "train_seconds": 2875.2,
+      "val_seconds": 47.9,
+      "peak_gpu_mem_allocated_gb": 5.26,
+      "peak_gpu_mem_reserved_gb": 6.74
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2716225785863155,
+      "val_macro_f1": 0.8944364741805074,
+      "val_accuracy": 0.9094944037051331,
+      "train_seconds": 2873.7,
+      "val_seconds": 48.0,
+      "peak_gpu_mem_allocated_gb": 5.25,
+      "peak_gpu_mem_reserved_gb": 6.74
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.21275782834573817,
+      "val_macro_f1": 0.8966669472800247,
+      "val_accuracy": 0.9112697800077191,
+      "train_seconds": 2877.4,
+      "val_seconds": 47.9,
+      "peak_gpu_mem_allocated_gb": 5.26,
+      "peak_gpu_mem_reserved_gb": 6.74
+    }
+  ],
+  "best_epoch": 3,
+  "best_val_macro_f1": 0.8966669472800247,
+  "test": {
+    "n": 53528,
+    "macro_f1": 0.9005596684868914,
+    "accuracy": 0.9141757584815424,
+    "per_class": {
+      "benzos": {
+        "precision": 0.9231722428748451,
+        "recall": 0.9061423069126292,
+        "f1-score": 0.9145780051150895,
+        "support": 9866.0
+      },
+      "ketamine": {
+        "precision": 0.8837747492928774,
+        "recall": 0.8899533920248576,
+        "f1-score": 0.8868533092504193,
+        "support": 3862.0
+      },
+      "kratom": {
+        "precision": 0.8420168067226891,
+        "recall": 0.9355742296918768,
+        "f1-score": 0.8863334807607254,
+        "support": 5355.0
+      },
+      "lsd": {
+        "precision": 0.9658164332009199,
+        "recall": 0.9354054874962033,
+        "f1-score": 0.950367741603662,
+        "support": 19754.0
+      },
+      "opioids": {
+        "precision": 0.889294403892944,
+        "recall": 0.8893927662869152,
+        "f1-score": 0.889343582370182,
+        "support": 9041.0
+      },
+      "stimulants": {
+        "precision": 0.8622877722517579,
+        "recall": 0.8899115044247787,
+        "f1-score": 0.87588189182127,
+        "support": 5650.0
+      },
+      "accuracy": 0.9141757584815424,
+      "macro avg": {
+        "precision": 0.8943937347060057,
+        "recall": 0.9077299478062102,
+        "f1-score": 0.9005596684868914,
+        "support": 53528.0
+      },
+      "weighted avg": {
+        "precision": 0.915799765921421,
+        "recall": 0.9141757584815424,
+        "f1-score": 0.9146133285925497,
+        "support": 53528.0
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_pred": [
+        "benzos",
+        "ketamine",
+        "kratom",
+        "lsd",
+        "opioids",
+        "stimulants"
+      ],
+      "matrix": [
+        [
+          8940,
+          48,
+          168,
+          153,
+          360,
+          197
+        ],
+        [
+          46,
+          3437,
+          87,
+          159,
+          60,
+          73
+        ],
+        [
+          62,
+          26,
+          5010,
+          59,
+          170,
+          28
+        ],
+        [
+          235,
+          217,
+          265,
+          18478,
+          230,
+          329
+        ],
+        [
+          280,
+          90,
+          334,
+          120,
+          8041,
+          176
+        ],
+        [
+          121,
+          71,
+          86,
+          163,
+          181,
+          5028
+        ]
+      ]
+    },
+    "by_year": {
+      "2021": {
+        "n": 11819,
+        "macro_f1": 0.8688047956665205,
+        "accuracy": 0.8985531770877401
+      },
+      "2022": {
+        "n": 11464,
+        "macro_f1": 0.8876905577744716,
+        "accuracy": 0.9083217027215632
+      },
+      "2023": {
+        "n": 10440,
+        "macro_f1": 0.9054082514902401,
+        "accuracy": 0.9159003831417625
+      },
+      "2024": {
+        "n": 8487,
+        "macro_f1": 0.916109106075165,
+        "accuracy": 0.9261223047013079
+      },
+      "2025": {
+        "n": 6945,
+        "macro_f1": 0.9171539886994254,
+        "accuracy": 0.9257019438444924
+      },
+      "2026": {
+        "n": 4373,
+        "macro_f1": 0.9198707517419242,
+        "accuracy": 0.9261376629316259
+      }
+    }
+  },
+  "test_seconds": 50.3,
+  "total_train_seconds": 8626.3
+}

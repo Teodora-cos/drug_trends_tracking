@@ -1,0 +1,25 @@
+name,model,train_text,eval_text,seed,year,n,macro_f1,accuracy
+keyword_temporal,Keyword count,-,text,,2023,82501,0.7744556118573267,0.6292772208821711
+keyword_temporal,Keyword count,-,text,,2024,73730,0.7847471975269866,0.6533975315339753
+keyword_temporal,Keyword count,-,text,,2025,61729,0.7829355955523667,0.6493058368027993
+keyword_temporal,Keyword count,-,text,,2026,39537,0.7831802565708208,0.6490123175759416
+tfidf_temporal_text,TF-IDF + LR,text,text,42.0,2023,82501,0.8621299005666619,0.8785348056387196
+tfidf_temporal_text,TF-IDF + LR,text,text,42.0,2024,73730,0.8666193547036674,0.8817442018174421
+tfidf_temporal_text,TF-IDF + LR,text,text,42.0,2025,61729,0.863149608620389,0.8806071700497335
+tfidf_temporal_text,TF-IDF + LR,text,text,42.0,2026,39537,0.8645313689820967,0.8797329084149025
+tfidf_temporal_text_masked,TF-IDF + LR,text_masked,text_masked,42.0,2023,82501,0.6657945322262964,0.7111671373680319
+tfidf_temporal_text_masked,TF-IDF + LR,text_masked,text_masked,42.0,2024,73730,0.6775050509051085,0.7208192052081921
+tfidf_temporal_text_masked,TF-IDF + LR,text_masked,text_masked,42.0,2025,61729,0.67892807874632,0.7252506925432131
+tfidf_temporal_text_masked,TF-IDF + LR,text_masked,text_masked,42.0,2026,39537,0.6984628325410122,0.7379416748868148
+temporal_text_seed42,RoBERTa,text,text,42.0,2023,82501,0.8885972972647894,0.9029223888195295
+temporal_text_seed42,RoBERTa,text,text,42.0,2024,73730,0.8958720397360208,0.9084361860843618
+temporal_text_seed42,RoBERTa,text,text,42.0,2025,61729,0.8939327445651123,0.9085194965089343
+temporal_text_seed42,RoBERTa,text,text,42.0,2026,39537,0.8998629079067592,0.9117535473101146
+temporal_text_seed42 on text_masked,RoBERTa,text,text_masked,42.0,2023,82501,0.6579266920314831,0.7102822996084895
+temporal_text_seed42 on text_masked,RoBERTa,text,text_masked,42.0,2024,73730,0.6710794478794083,0.719978299199783
+temporal_text_seed42 on text_masked,RoBERTa,text,text_masked,42.0,2025,61729,0.675441846837128,0.7270488749210258
+temporal_text_seed42 on text_masked,RoBERTa,text,text_masked,42.0,2026,39537,0.6953138059399299,0.7403950729696234
+temporal_text_masked_seed42,RoBERTa,text_masked,text_masked,42.0,2023,82501,0.7281049055792287,0.7656513254384796
+temporal_text_masked_seed42,RoBERTa,text_masked,text_masked,42.0,2024,73730,0.7435648635416414,0.7772005967720059
+temporal_text_masked_seed42,RoBERTa,text_masked,text_masked,42.0,2025,61729,0.7454141901852259,0.7814803414926533
+temporal_text_masked_seed42,RoBERTa,text_masked,text_masked,42.0,2026,39537,0.7635257597927722,0.7937880972253838

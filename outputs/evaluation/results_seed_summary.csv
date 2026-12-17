@@ -1,0 +1,13 @@
+model,split,train_text,eval_text,n_runs,macro_f1_mean,macro_f1_sd,accuracy_mean
+Keyword count,random,-,text,1,0.7702728165491406,,0.6230010461814377
+TF-IDF + LR,random,text,text,1,0.8781811962817745,,0.8932708115378867
+TF-IDF + LR,random,text_masked,text_masked,1,0.7067549299491809,,0.7516813630249589
+RoBERTa,random,text,text,1,0.9005596684868914,,0.9141757584815424
+RoBERTa,random,text,text_masked,1,0.700382256685415,,0.7497758182633388
+RoBERTa,random,text_masked,text_masked,1,0.762301638379783,,0.7991518457629652
+Keyword count,temporal,-,text,1,0.781410944619019,,0.6440152700808165
+TF-IDF + LR,temporal,text,text,1,0.8651199617222479,,0.880134525839136
+TF-IDF + LR,temporal,text_masked,text_masked,1,0.6788557080447282,,0.7214181136090906
+RoBERTa,temporal,text,text,1,0.8945431120559677,,0.9071989188223553
+RoBERTa,temporal,text,text_masked,1,0.6729815037079715,,0.7217016120576162
+RoBERTa,temporal,text_masked,text_masked,1,0.7434880846376739,,0.7770731309490985
